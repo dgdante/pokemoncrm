@@ -108,7 +108,7 @@
   <img src="banner.jpg" alt="Banner" onerror="this.parentElement.style.display='none'">
 </div>
 <header>
-  <h1>CRM POKÉMON <span style="font-size:0.6rem;opacity:0.6;font-weight:normal">v30 · 2026-12-28</span></h1>
+  <h1>CRM POKÉMON <span style="font-size:0.6rem;opacity:0.6;font-weight:normal">v32 · 2026-12-28</span></h1>
   <p>Compras · Ventas · Tarjetas · Cartera — sincronizado con Google Sheets</p>
 </header>
 
@@ -509,6 +509,8 @@
         <div><label>Carta</label><input id="cn-carta" placeholder="Nombre de la carta" autocomplete="off"></div>
         <div><label>Set / Expansión</label><select id="cn-expansion" autocomplete="off"><option value="" selected disabled>Seleccionar...</option></select></div>
         <div><label>Dueño</label><select id="cn-owner" autocomplete="off"><option value="" selected disabled>Seleccionar...</option></select></div>
+        <div><label>Medio / Canal</label><select id="cn-canal" autocomplete="off"><option value="" selected disabled>Seleccionar...</option><option>Subasta WhatsApp</option><option>Instagram Directa</option><option>TCGFans</option><option>Adelanto x WhatsApp</option><option>Evento</option></select></div>
+        <div><label>Comprador</label><input id="cn-comprador" placeholder="Quién compró" autocomplete="off"></div>
         <div><label>Precio de venta total (USD)</label><input type="number" id="cn-precio" step="0.01" autocomplete="off" oninput="autoMiParteConcesion()"></div>
         <div><label>Le queda al dueño (USD)</label><input type="number" id="cn-owner-monto" step="0.01" autocomplete="off" oninput="autoMiParteConcesion()"></div>
         <div><label>Me queda a mí (USD)</label><input type="number" id="cn-mio" step="0.01" autocomplete="off" oninput="this.dataset.manual='1'"></div>
@@ -534,7 +536,7 @@
         <select id="cn-filtro-owner" class="search-inline" style="max-width:180px" onchange="renderConcesion()"><option value="">Todos los dueños</option></select>
       </div>
       <div class="table-wrap"><table id="tabla-concesion"><thead><tr>
-        <th></th><th>Fecha</th><th>Carta</th><th>Set</th><th>Dueño</th><th>Venta (USD)</th><th>Al dueño (USD)</th><th>Para mí (USD)</th><th>Notas</th>
+        <th></th><th>Fecha</th><th>Carta</th><th>Set</th><th>Dueño</th><th>Medio</th><th>Comprador</th><th>Venta (USD)</th><th>Al dueño (USD)</th><th>Para mí (USD)</th><th title="Recordatorio: ya cobré esta venta">Cobrada</th><th>Notas</th>
       </tr></thead><tbody></tbody></table></div>
     </div>
     <div class="card">
@@ -1829,7 +1831,8 @@ function autoMiParteConcesion() {
 
 function resetConcesionForm() {
   editingConcesionId = null;
-  ["cn-fecha","cn-carta","cn-precio","cn-owner-monto","cn-mio","cn-notas"].forEach(i => { const el = document.getElementById(i); el.value = ""; });
+  ["cn-fecha","cn-carta","cn-comprador","cn-precio","cn-owner-monto","cn-mio","cn-notas"].forEach(i => { const el = document.getElementById(i); el.value = ""; });
+  document.getElementById("cn-canal").selectedIndex = 0;
   document.getElementById("cn-mio").dataset.manual = "";
   document.getElementById("cn-expansion").selectedIndex = 0;
   document.getElementById("cn-owner").selectedIndex = 0;
@@ -1846,6 +1849,8 @@ function editConcesion(id) {
   document.getElementById("cn-carta").value = v.Carta || "";
   document.getElementById("cn-expansion").value = v.Expansion || "";
   document.getElementById("cn-owner").value = v.Owner || "";
+  document.getElementById("cn-canal").value = v.Canal || "";
+  document.getElementById("cn-comprador").value = v.Comprador || "";
   document.getElementById("cn-precio").value = v.PrecioVenta !== "" && v.PrecioVenta !== undefined ? v.PrecioVenta : "";
   document.getElementById("cn-owner-monto").value = v.MontoOwner !== "" && v.MontoOwner !== undefined ? v.MontoOwner : "";
   document.getElementById("cn-mio").value = v.MontoMio !== "" && v.MontoMio !== undefined ? v.MontoMio : "";
@@ -1860,12 +1865,16 @@ function editConcesion(id) {
 async function saveConcesion() {
   const isEdit = !!editingConcesionId;
   const id = isEdit ? editingConcesionId : newId();
+  const previo = isEdit ? (DATA.Concesion.find(x => x.ID === id) || {}) : {};
   const data = {
     ID: id,
     Fecha: document.getElementById("cn-fecha").value,
     Carta: document.getElementById("cn-carta").value.trim(),
     Expansion: document.getElementById("cn-expansion").value,
     Owner: document.getElementById("cn-owner").value,
+    Canal: document.getElementById("cn-canal").value,
+    Comprador: document.getElementById("cn-comprador").value.trim(),
+    Cobrada: previo.Cobrada || "",
     PrecioVenta: parseFloat(document.getElementById("cn-precio").value) || 0,
     MontoOwner: parseFloat(document.getElementById("cn-owner-monto").value) || 0,
     MontoMio: parseFloat(document.getElementById("cn-mio").value) || 0,
@@ -1898,6 +1907,21 @@ async function saveConcesion() {
   } finally {
     renderConcesion();
     setBusy("btn-concesion", false, "Guardar venta");
+  }
+}
+
+async function toggleCobroConcesion(id) {
+  const v = DATA.Concesion.find(x => x.ID === id); if (!v) return;
+  v.Cobrada = v.Cobrada === "Si" ? "" : "Si";   // solo un recordatorio: no afecta ningún saldo
+  renderConcesion();
+  try {
+    const result = await postSheet("Concesion", "update", v, id);
+    if (result && result.error && result.error !== "respuesta_invalida") {
+      alert("No se pudo confirmar el cambio en Google Sheets (" + result.error + "). Revisá la planilla.");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Error de conexión al guardar el tilde. Revisá la planilla.");
   }
 }
 
@@ -1998,10 +2022,13 @@ function renderConcesion() {
     let lista = fOwner ? DATA.Concesion.filter(v => v.Owner === fOwner) : DATA.Concesion;
     lista = [...lista].sort((a, b) => String(b.Fecha || "").localeCompare(String(a.Fecha || "")));
     lista.forEach(v => {
+      const chk = v.ID ? `<input type="checkbox" ${v.Cobrada === "Si" ? "checked" : ""} style="width:20px;height:20px;cursor:pointer" onchange="toggleCobroConcesion('${v.ID}')">` : "";
       tbody.innerHTML += `<tr>
         <td>${v.ID ? `<button class="del-btn" onclick="deleteConcesion('${v.ID}')">✕</button><button class="edit-btn" onclick="editConcesion('${v.ID}')">✎</button>` : ""}</td>
         <td>${formatDateDisplay(v.Fecha)}</td><td>${v.Carta||""}</td><td>${v.Expansion||""}</td><td>${v.Owner||""}</td>
-        <td>$${(parseFloat(v.PrecioVenta)||0).toFixed(2)}</td><td>$${(parseFloat(v.MontoOwner)||0).toFixed(2)}</td><td>$${(parseFloat(v.MontoMio)||0).toFixed(2)}</td>
+        <td>${v.Canal||""}</td><td>${v.Comprador||""}</td>
+        <td>$${(parseFloat(v.PrecioVenta)||0).toFixed(2)}</td><td>$${(parseFloat(v.MontoOwner)||0).toFixed(2)}</td>
+        <td>$${(parseFloat(v.MontoMio)||0).toFixed(2)}</td><td style="text-align:center">${chk}</td>
         <td>${v.Notas||""}</td>
       </tr>`;
     });

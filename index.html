@@ -108,7 +108,7 @@
   <img src="banner.jpg" alt="Banner" onerror="this.parentElement.style.display='none'">
 </div>
 <header>
-  <h1>CRM POKÉMON <span style="font-size:0.6rem;opacity:0.6;font-weight:normal">v26 · 2026-11-16</span></h1>
+  <h1>CRM POKÉMON <span style="font-size:0.6rem;opacity:0.6;font-weight:normal">v30 · 2026-12-28</span></h1>
   <p>Compras · Ventas · Tarjetas · Cartera — sincronizado con Google Sheets</p>
 </header>
 
@@ -118,6 +118,7 @@
   <button class="tab-btn" data-tab="ventas">Ventas</button>
   <button class="tab-btn" data-tab="tarjetas">Tarjetas</button>
   <button class="tab-btn" data-tab="cartera">Cartera</button>
+  <button class="tab-btn" data-tab="concesion">Concesión</button>
   <button class="tab-btn" data-tab="resumen">Resumen</button>
 </nav>
 
@@ -412,7 +413,7 @@
         <div><label>Fecha de venta</label><input type="date" id="s-fecha" autocomplete="off"></div>
         <div>
           <label>Código (de Compras o Lotes)</label>
-          <input id="s-codigo" placeholder="C-001 o L-1" autocomplete="off" oninput="previewVentaCodigo()">
+          <input id="s-codigo" placeholder="C-001, CAR-001 o L-1" autocomplete="off" oninput="previewVentaCodigo()">
         </div>
         <div id="s-carta-lote-field" class="hidden">
           <label>Carta (del lote)</label>
@@ -476,165 +477,6 @@
       <div id="cartera-summary" class="summary-grid"></div>
     </div>
     <div class="card">
-      <h3>Nuevo ítem de cartera</h3>
-      <div class="form-grid">
-        <div><label>Categoría</label>
-          <select id="ca-cat" autocomplete="off">
-<option value="" selected disabled>Seleccionar...</option>
-<option>Producto Sellado</option><option>Carta Gradeada</option><option>Carta Valiosa (No Gradeada)</option></select>
-        </div>
-        <div><label>Fecha de compra</label><input type="date" id="ca-fecha" autocomplete="off"></div>
-        <div><label>Nombre / Producto</label><input id="ca-nombre" autocomplete="off"></div>
-        <div><label>Expansión</label><select id="ca-expansion" autocomplete="off">
-<option value="" selected disabled>Seleccionar...</option>
-
-<option>Promo</option><option>Promo Pokemon Center Japan</option><option>Base Set (1999)</option>
-<option>Jungle (1999)</option>
-<option>Fossil (1999)</option>
-<option>Base Set 2 (2000)</option>
-<option>Team Rocket (2000)</option>
-<option>Gym Heroes (2000)</option>
-<option>Gym Challenge (2000)</option>
-<option>Neo Genesis (2000)</option>
-<option>Neo Discovery (2001)</option>
-<option>Neo Revelation (2001)</option>
-<option>Neo Destiny (2002)</option>
-<option>Legendary Collection (2002)</option>
-<option>VS (2001)</option>
-<option>Expedition Base Set (2002)</option>
-<option>Aquapolis (2003)</option>
-<option>Skyridge (2003)</option>
-<option>EX Ruby &amp; Sapphire (2003)</option>
-<option>EX Sandstorm (2003)</option>
-<option>EX Dragon (2003)</option>
-<option>EX Team Magma vs Team Aqua (2004)</option>
-<option>EX Hidden Legends (2004)</option>
-<option>EX FireRed &amp; LeafGreen (2004)</option>
-<option>EX Team Rocket Returns (2004)</option>
-<option>EX Deoxys (2005)</option>
-<option>EX Emerald (2005)</option>
-<option>EX Unseen Forces (2005)</option>
-<option>EX Delta Species (2005)</option>
-<option>EX Legend Maker (2006)</option>
-<option>EX Holon Phantoms (2006)</option>
-<option>EX Crystal Guardians (2006)</option>
-<option>EX Dragon Frontiers (2006)</option>
-<option>EX Power Keepers (2007)</option>
-<option>Diamond &amp; Pearl (2007)</option>
-<option>Mysterious Treasures (2007)</option>
-<option>Secret Wonders (2007)</option>
-<option>Great Encounters (2008)</option>
-<option>Majestic Dawn (2008)</option>
-<option>Legends Awakened (2008)</option>
-<option>Stormfront (2008)</option>
-<option>Platinum (2009)</option>
-<option>Rising Rivals (2009)</option>
-<option>Supreme Victors (2009)</option>
-<option>Arceus (2009)</option><option>Rumble (2009)</option>
-<option>HeartGold &amp; SoulSilver (2010)</option>
-<option>Unleashed (2010)</option>
-<option>Undaunted (2010)</option>
-<option>Triumphant (2010)</option>
-<option>Call of Legends (2011)</option>
-<option>Black &amp; White (2011)</option>
-<option>Emerging Powers (2011)</option>
-<option>Noble Victories (2011)</option>
-<option>Next Destinies (2012)</option>
-<option>Dark Explorers (2012)</option>
-<option>Dragons Exalted (2012)</option>
-<option>Boundaries Crossed (2012)</option>
-<option>Plasma Storm (2013)</option>
-<option>Plasma Freeze (2013)</option>
-<option>Plasma Blast (2013)</option>
-<option>Legendary Treasures (2013)</option>
-<option>XY (2014)</option>
-<option>Flashfire (2014)</option>
-<option>Furious Fists (2014)</option>
-<option>Phantom Forces (2014)</option>
-<option>Primal Clash (2015)</option>
-<option>Double Crisis (2015)</option>
-<option>Roaring Skies (2015)</option>
-<option>Ancient Origins (2015)</option>
-<option>BREAKthrough (2015)</option>
-<option>BREAKpoint (2016)</option>
-<option>Generations (2016)</option>
-<option>Fates Collide (2016)</option>
-<option>Steam Siege (2016)</option>
-<option>Evolutions (2016)</option>
-<option>Sun &amp; Moon (2017)</option>
-<option>Guardians Rising (2017)</option>
-<option>Burning Shadows (2017)</option>
-<option>Shining Legends (2017)</option>
-<option>Crimson Invasion (2017)</option>
-<option>Ultra Prism (2018)</option>
-<option>Forbidden Light (2018)</option>
-<option>Celestial Storm (2018)</option>
-<option>Dragon Majesty (2018)</option>
-<option>Lost Thunder (2018)</option>
-<option>Team Up (2019)</option>
-<option>Detective Pikachu (2019)</option>
-<option>Unbroken Bonds (2019)</option>
-<option>Unified Minds (2019)</option>
-<option>Hidden Fates (2019)</option>
-<option>Cosmic Eclipse (2019)</option>
-<option>Sword &amp; Shield (2020)</option>
-<option>Rebel Clash (2020)</option>
-<option>Darkness Ablaze (2020)</option>
-<option>Champion&#x27;s Path (2020)</option>
-<option>Vivid Voltage (2020)</option>
-<option>Shining Fates (2021)</option>
-<option>Battle Styles (2021)</option>
-<option>Chilling Reign (2021)</option>
-<option>Evolving Skies (2021)</option>
-<option>Celebrations (2021)</option>
-<option>Fusion Strike (2021)</option>
-<option>Brilliant Stars (2022)</option>
-<option>Astral Radiance (2022)</option>
-<option>Pokémon GO (2022)</option>
-<option>Lost Origin (2022)</option>
-<option>Silver Tempest (2022)</option>
-<option>Crown Zenith (2023)</option>
-<option>Scarlet &amp; Violet (2023)</option>
-<option>Paldea Evolved (2023)</option>
-<option>Obsidian Flames (2023)</option>
-<option>151 (2023)</option>
-<option>Paradox Rift (2023)</option>
-<option>Paldean Fates (2024)</option>
-<option>Temporal Forces (2024)</option>
-<option>Twilight Masquerade (2024)</option>
-<option>Shrouded Fable (2024)</option>
-<option>Stellar Crown (2024)</option>
-<option>Surging Sparks (2024)</option>
-<option>Prismatic Evolutions (2025)</option>
-<option>Journey Together (2025)</option>
-<option>Destined Rivals (2025)</option>
-<option>Black Bolt (2025)</option>
-<option>White Flare (2025)</option>
-<option>Mega Evolution (2025)</option>
-<option>Phantasmal Flames (2025)</option>
-<option>Ascended Heroes (2026)</option>
-<option>Perfect Order (2026)</option>
-<option>Chaos Rising (2026)</option>
-<option>Pitch Black (2026)</option>
-<option>30th Celebration (2026)</option>
-<option>Delta Reign (2026)</option><option>Gem Vol Pack 2</option><option>Taruka (2026)</option>
-</select></div>
-        <div><label>Cantidad</label><input type="number" id="ca-cantidad" value="1" autocomplete="off"></div>
-        <div><label>Grading / Estado</label><input id="ca-grading" placeholder="PSA 10 / Booster Box..." autocomplete="off"></div>
-        <div><label>Precio de compra (USD)</label><input type="number" id="ca-precio" step="0.01" autocomplete="off"></div>
-        <div><label>Precio actual (USD)</label><input type="number" id="ca-precioactual" step="0.01" autocomplete="off"></div>
-        <div><label>Pago con</label><select id="ca-pagocon" autocomplete="off">
-<option value="" selected disabled>Seleccionar...</option>
-<option>Marian UK</option><option>Costi MasterCard</option><option>Costi Platinum</option><option>Matías USA</option><option>EFT</option></select></div>
-        <div><label>URL PriceCharting (opcional)</label><input id="ca-url-pc" placeholder="https://www.pricecharting.com/..." autocomplete="off"></div>
-        <div><label>URL TCGPlayer (opcional)</label><input id="ca-url-tcg" placeholder="https://www.tcgplayer.com/..." autocomplete="off"></div>
-        <div><label>Propietario</label><select id="ca-propietario" autocomplete="off">
-<option value="" selected disabled>Seleccionar...</option>
-<option>Dante</option><option>Antonio</option></select></div>
-      </div>
-      <button class="primary" id="btn-cartera" onclick="addCartera()">Guardar ítem</button>
-    </div>
-    <div class="card">
       <div class="list-head">
         <h3>Listado de cartera</h3>
         <select id="ca-filtro-propietario" class="search-inline" style="max-width:180px" onchange="renderCartera()">
@@ -651,6 +493,58 @@
   </section>
 
   <!-- RESUMEN -->
+  <!-- CONCESIÓN -->
+  <section id="tab-concesion" class="tab">
+    <div class="card">
+      <h3>Resumen de concesión</h3>
+      <p style="font-size:0.8rem;color:var(--navy-light);margin-top:-6px">
+        Cartas de otros que vendés vos. No se cargan en Compras: se registran acá recién cuando se venden, y el saldo es lo que le debés a cada dueño. No suman a Compras, Resumen ni Tarjetas.
+      </p>
+      <div id="concesion-summary" class="summary-grid"></div>
+    </div>
+    <div class="card">
+      <h3 id="cn-form-title">Nueva venta en concesión</h3>
+      <div class="form-grid">
+        <div><label>Fecha de venta</label><input type="date" id="cn-fecha" autocomplete="off"></div>
+        <div><label>Carta</label><input id="cn-carta" placeholder="Nombre de la carta" autocomplete="off"></div>
+        <div><label>Set / Expansión</label><select id="cn-expansion" autocomplete="off"><option value="" selected disabled>Seleccionar...</option></select></div>
+        <div><label>Dueño</label><select id="cn-owner" autocomplete="off"><option value="" selected disabled>Seleccionar...</option></select></div>
+        <div><label>Precio de venta total (USD)</label><input type="number" id="cn-precio" step="0.01" autocomplete="off" oninput="autoMiParteConcesion()"></div>
+        <div><label>Le queda al dueño (USD)</label><input type="number" id="cn-owner-monto" step="0.01" autocomplete="off" oninput="autoMiParteConcesion()"></div>
+        <div><label>Me queda a mí (USD)</label><input type="number" id="cn-mio" step="0.01" autocomplete="off" oninput="this.dataset.manual='1'"></div>
+        <div><label>Notas</label><input id="cn-notas" autocomplete="off"></div>
+      </div>
+      <button class="primary" id="btn-concesion" onclick="saveConcesion()">Guardar venta</button>
+      <button class="secondary hidden" id="btn-concesion-cancel" onclick="resetConcesionForm()">Cancelar edición</button>
+    </div>
+    <div class="card">
+      <h3>Registrar pago a un dueño</h3>
+      <div class="form-grid">
+        <div><label>Fecha</label><input type="date" id="pc-fecha" autocomplete="off"></div>
+        <div><label>Dueño</label><select id="pc-owner" autocomplete="off" onchange="mostrarSaldoPagoConcesion()"><option value="" selected disabled>Seleccionar...</option></select></div>
+        <div><label>Monto pagado (USD)</label><input type="number" id="pc-monto" step="0.01" autocomplete="off"></div>
+        <div><label>Notas</label><input id="pc-notas" autocomplete="off"></div>
+      </div>
+      <p id="pc-saldo-info" style="font-size:0.85rem;font-weight:bold;color:var(--navy)"></p>
+      <button class="primary" id="btn-pago-concesion" onclick="addPagoConcesion()">Guardar pago</button>
+    </div>
+    <div class="card">
+      <div class="list-head">
+        <h3>Ventas en concesión</h3>
+        <select id="cn-filtro-owner" class="search-inline" style="max-width:180px" onchange="renderConcesion()"><option value="">Todos los dueños</option></select>
+      </div>
+      <div class="table-wrap"><table id="tabla-concesion"><thead><tr>
+        <th></th><th>Fecha</th><th>Carta</th><th>Set</th><th>Dueño</th><th>Venta (USD)</th><th>Al dueño (USD)</th><th>Para mí (USD)</th><th>Notas</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Pagos realizados</h3>
+      <div class="table-wrap"><table id="tabla-pagos-concesion"><thead><tr>
+        <th></th><th>Fecha</th><th>Dueño</th><th>Monto (USD)</th><th>Notas</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
   <section id="tab-resumen" class="tab">
     <div class="card">
       <h3>Resumen general del negocio</h3>
@@ -736,7 +630,7 @@
 const API_URL = "https://script.google.com/macros/s/AKfycbxxfvR86YyBkJizmFDVS51WdKmlyT-1hiN7kXefrt3Niw5OpXH3cmTov3jsgpQwIzi2/exec";
 /* ============================== */
 
-let DATA = { Compras: [], Cartera: [], Subastas: [], Pagos: [], SubastasEventos: [], Lotes: [] };
+let DATA = { Compras: [], Cartera: [], Subastas: [], Pagos: [], SubastasEventos: [], Lotes: [], Concesion: [], PagosConcesion: [] };
 const RECARGO_TARJETA = { "Matías USA": 0.035 };
 function conRecargo(tarjeta, monto, tarjetaPrevia) {
   const r = RECARGO_TARJETA[tarjeta];
@@ -751,7 +645,7 @@ function actualizarHintRecargo(selId) {
   const previa = (selId === "c-pagocon" && editingCompraId) ? (DATA.Compras.find(c => c.ID === editingCompraId) || {}).Tarjeta : null;
   h.textContent = r && previa !== sel.value ? `Se suma ${(r*100).toFixed(1)}% de recargo al precio al guardar` : "";
 }
-["c-pagocon","l-pagocon","ca-pagocon"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("change", () => actualizarHintRecargo(id)); });
+["c-pagocon","l-pagocon"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("change", () => actualizarHintRecargo(id)); });
 const CARDS = ["Marian UK", "Costi MasterCard", "Costi Platinum", "Matías USA", "EFT"];
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -928,14 +822,34 @@ async function confirmarMoverACartera() {
   cerrarMoverACarteraModal();
   renderAll();
 
+  // Seguridad: la carta solo se borra de Compras si CONFIRMAMOS que ya quedó guardada en Cartera.
+  const revertir = (msg) => {
+    DATA.Cartera = DATA.Cartera.filter(x => x.ID !== nuevoId);
+    if (!DATA.Compras.find(x => x.ID === id)) DATA.Compras.push(c);
+    renderAll();
+    alert(msg);
+  };
   try {
     await postSheet("Cartera", "add", nuevoItem);
+    // verificar leyendo la planilla de nuevo (hasta 3 intentos)
+    let guardado = false;
+    for (let i = 0; i < 3 && !guardado; i++) {
+      const fresh = await fetchSheet("Cartera");
+      if (fresh && !fresh.error && Array.isArray(fresh)) {
+        guardado = fresh.some(x => String(x.ID) === String(nuevoId));
+        if (guardado) DATA.Cartera = fresh;
+      }
+      if (!guardado) await new Promise(r => setTimeout(r, 1200));
+    }
+    if (!guardado) {
+      revertir("No se pudo confirmar que la carta se guardara en Cartera, así que NO se movió: sigue en Compras. Probá de nuevo en un momento.");
+      return;
+    }
     await postSheet("Compras", "delete", null, id);
-    await safeRefresh("Cartera", "Cartera");
     await safeRefresh("Compras", "Compras");
   } catch (err) {
     console.error(err);
-    alert("Error de conexión al mover la carta. Quedó movida en pantalla, pero revisá la planilla para confirmar que se aplicó en ambas hojas.");
+    alert("Error de conexión al mover la carta. Revisá la planilla: si no aparece en Cartera, sigue (o debería seguir) en Compras.");
   } finally {
     renderAll();
   }
@@ -1020,12 +934,14 @@ async function loadAll() {
     DATA.Pagos = all.Pagos || [];
     DATA.SubastasEventos = all.SubastasEventos || [];
     DATA.Lotes = all.Lotes || [];
+    DATA.Concesion = all.Concesion || [];
+    DATA.PagosConcesion = all.PagosConcesion || [];
   } else {
     // Respaldo: probamos hoja por hoja y diagnosticamos qué pasa con el backend
     console.warn("Carga combinada falló dos veces, probando hoja por hoja...");
     avisoBackend = await diagnosticarBackend();
-    const [compras, cartera, subastas, pagos, eventos, lotes] = await Promise.all([
-      fetchSheet("Compras"), fetchSheet("Cartera"), fetchSheet("Subastas"), fetchSheet("Pagos"), fetchSheet("SubastasEventos"), fetchSheet("Lotes")
+    const [compras, cartera, subastas, pagos, eventos, lotes, concesion, pagosConc] = await Promise.all([
+      fetchSheet("Compras"), fetchSheet("Cartera"), fetchSheet("Subastas"), fetchSheet("Pagos"), fetchSheet("SubastasEventos"), fetchSheet("Lotes"), fetchSheet("Concesion"), fetchSheet("PagosConcesion")
     ]);
     DATA.Compras = compras.error ? [] : compras;
     DATA.Cartera = cartera.error ? [] : cartera;
@@ -1033,6 +949,8 @@ async function loadAll() {
     DATA.Pagos = pagos.error ? [] : pagos;
     DATA.SubastasEventos = eventos.error ? [] : eventos;
     DATA.Lotes = lotes.error ? [] : lotes;
+    DATA.Concesion = (!concesion || concesion.error) ? [] : concesion;
+    DATA.PagosConcesion = (!pagosConc || pagosConc.error) ? [] : pagosConc;
   }
 
   const comprasSinId = DATA.Compras.filter(c => !c.ID);
@@ -1077,7 +995,7 @@ function showAppWarning(msg) {
   div.textContent = "⚠️ " + msg;
   div.style.display = "block";
 }
-function renderAll() { renderCompras(); renderCartera(); renderVentas(); renderTarjetas(); renderResumen(); renderLotes(); }
+function renderAll() { renderCompras(); renderCartera(); renderVentas(); renderTarjetas(); renderResumen(); renderLotes(); renderConcesion(); }
 function nextCode(prefix, list) {
   let max = 0;
   list.forEach(item => {
@@ -1342,41 +1260,6 @@ function renderCompras() {
 }
 
 /* ---------- CARTERA (sin vínculo a rentabilidad) ---------- */
-async function addCartera() {
-  const id = newId();
-  const codigo = nextCode("CAR", DATA.Cartera);
-  const data = {
-    ID: id, Codigo: codigo,
-    Categoria: document.getElementById("ca-cat").value,
-    FechaCompra: document.getElementById("ca-fecha").value,
-    NombreProducto: document.getElementById("ca-nombre").value,
-    Expansion: document.getElementById("ca-expansion").value,
-    Cantidad: parseInt(document.getElementById("ca-cantidad").value) || 1,
-    GradingEstado: document.getElementById("ca-grading").value,
-    PrecioCompra: conRecargo(document.getElementById("ca-pagocon").value, parseFloat(document.getElementById("ca-precio").value) || 0, null),
-    PrecioActual: parseFloat(document.getElementById("ca-precioactual").value) || 0,
-    Tarjeta: document.getElementById("ca-pagocon").value,
-    URLPriceCharting: document.getElementById("ca-url-pc").value,
-    URLTCGPlayer: document.getElementById("ca-url-tcg").value,
-    Propietario: document.getElementById("ca-propietario").value
-  };
-  DATA.Cartera.push(data);
-  renderCartera(); renderTarjetas();
-  ["ca-nombre","ca-grading","ca-precio","ca-precioactual","ca-url-pc","ca-url-tcg"].forEach(i => document.getElementById(i).value = "");
-
-  setBusy("btn-cartera", true, "Guardar ítem");
-  try {
-    await postSheet("Cartera", "add", data);
-    await safeRefresh("Cartera", "Cartera");
-  } catch (err) {
-    console.error(err);
-    alert("Error de conexión al guardar. El ítem quedó visible en pantalla, pero revisá la planilla para confirmar.");
-  } finally {
-    renderCartera(); renderTarjetas();
-    setBusy("btn-cartera", false, "Guardar ítem");
-  }
-}
-
 async function deleteCartera(id) {
   if (!confirm("¿Borrar este ítem?")) return;
   DATA.Cartera = DATA.Cartera.filter(c => c.ID !== id);
@@ -1386,11 +1269,17 @@ async function deleteCartera(id) {
   renderCartera(); renderTarjetas();
 }
 
+function carteraActiva() {
+  // Los ítems de Cartera que ya tienen una venta salen de esta solapa y de sus totales.
+  // Siguen guardados en la planilla, así su costo se mantiene en el "Gastado" de la tarjeta.
+  return DATA.Cartera.filter(c => !findVenta(c.Codigo));
+}
 function renderCartera() {
   const tbody = document.querySelector("#tabla-cartera tbody");
   tbody.innerHTML = "";
   const filtroProp = document.getElementById("ca-filtro-propietario")?.value || "";
-  const lista = filtroProp ? DATA.Cartera.filter(c => c.Propietario === filtroProp) : DATA.Cartera;
+  const activa = carteraActiva();
+  const lista = filtroProp ? activa.filter(c => c.Propietario === filtroProp) : activa;
 
   let totales = {};
   let totalDante = 0, totalAntonio = 0, totalOtros = 0;
@@ -1410,7 +1299,7 @@ function renderCartera() {
 
   // Los totales por propietario siempre son sobre TODO (sin importar el filtro de la tabla),
   // para que siempre veas el panorama completo de ambos.
-  DATA.Cartera.forEach(c => {
+  activa.forEach(c => {
     const compra = parseFloat(c.PrecioCompra) || 0;
     if (c.Propietario === "Dante") totalDante += compra;
     else if (c.Propietario === "Antonio") totalAntonio += compra;
@@ -1524,6 +1413,9 @@ function renderLotes() {
 function findCompraPorCodigo(codigo) {
   return DATA.Compras.find(c => c.Codigo === codigo);
 }
+function findCarteraPorCodigo(codigo) {
+  return DATA.Cartera.find(c => c.Codigo === codigo);
+}
 
 function previewVentaCodigo() {
   const codigo = document.getElementById("s-codigo").value.trim();
@@ -1542,8 +1434,15 @@ function previewVentaCodigo() {
   }
 
   carteloteField.classList.add("hidden");
+  const ci = findCarteraPorCodigo(codigo);
+  if (ci) {
+    const yaV = findVenta(codigo);
+    div.textContent = `Cartera: ${ci.NombreProducto || ""} \u2014 ${ci.Expansion || ""} (comprado a $${Number(ci.PrecioCompra||0).toFixed(2)}). Al guardar la venta sale de Cartera; el gasto de la tarjeta se mantiene.`
+      + (yaV ? " \u26a0\ufe0f Este c\u00f3digo ya tiene una venta registrada." : "");
+    return;
+  }
   const c = findCompraPorCodigo(codigo);
-  if (!c) { div.textContent = "No se encontr\u00f3 ninguna compra ni lote con ese c\u00f3digo."; return; }
+  if (!c) { div.textContent = "No se encontr\u00f3 ninguna compra, lote ni \u00edtem de cartera con ese c\u00f3digo."; return; }
   const yaVendida = findVenta(codigo);
   div.textContent = `${c.NombrePokemon || ""} \u2014 ${c.Expansion || ""} (comprada a $${Number(c.PrecioCompra||0).toFixed(2)})`
     + (yaVendida ? " \u26a0\ufe0f Este c\u00f3digo ya tiene una venta registrada." : "");
@@ -1655,7 +1554,9 @@ function renderVentas() {
   let lista = q
     ? DATA.Subastas.filter(s => {
         const c = findCompraPorCodigo(s.Codigo);
+        const ci = findCarteraPorCodigo(s.Codigo);
         return (s.Codigo||"").toLowerCase().includes(q)
+          || (ci && (ci.NombreProducto||"").toLowerCase().includes(q))
           || (s.Comprador||"").toLowerCase().includes(q)
           || (s.CartaLote||"").toLowerCase().includes(q)
           || (c && (c.NombrePokemon||"").toLowerCase().includes(q));
@@ -1665,16 +1566,21 @@ function renderVentas() {
   lista.forEach(s => {
     const c = findCompraPorCodigo(s.Codigo);
     const lote = findLotePorCodigo(s.Codigo);
+    const ci = c ? null : findCarteraPorCodigo(s.Codigo);   // venta de un ítem de Cartera
     const precioVenta = parseFloat(s.PrecioVenta) || 0;
-    const compra = c ? (parseFloat(c.PrecioCompra) || 0) : null;
+    const base = c || ci;
+    const compra = base ? (parseFloat(base.PrecioCompra) || 0) : null;
     const rentabUsd = compra !== null ? (precioVenta - compra) : null;
     const rentabPct = compra ? ((precioVenta - compra) / compra * 100) : null;
-    const dias = c ? diasEntreFechas(c.FechaCompra, s.FechaVenta) : null;
-    if (rentabPct !== null) { sumaRentabPct += rentabPct; cantRentabPct++; }
-    if (dias !== null) { sumaDias += dias; cantDias++; }
-    if (rentabUsd !== null) sumaGanancia += rentabUsd;
-    const nombreCol = c ? c.NombrePokemon : (lote ? (s.CartaLote || "(sin especificar)") : "");
-    const expansionCol = c ? c.Expansion : (lote ? `Lote ${lote.Codigo}` : "");
+    const dias = base ? diasEntreFechas(base.FechaCompra, s.FechaVenta) : null;
+    // Cartera no cuenta para la rentabilidad del negocio: se muestra en la fila pero no entra en los promedios
+    if (!ci) {
+      if (rentabPct !== null) { sumaRentabPct += rentabPct; cantRentabPct++; }
+      if (dias !== null) { sumaDias += dias; cantDias++; }
+      if (rentabUsd !== null) sumaGanancia += rentabUsd;
+    }
+    const nombreCol = c ? c.NombrePokemon : (ci ? (ci.NombreProducto || "") : (lote ? (s.CartaLote || "(sin especificar)") : ""));
+    const expansionCol = c ? c.Expansion : (ci ? `${ci.Expansion || ""} (Cartera)` : (lote ? `Lote ${lote.Codigo}` : ""));
 
     const cobrado = s.MontoCobrado !== undefined && s.MontoCobrado !== "" ? parseFloat(s.MontoCobrado) : null;
     const pagadaCompleta = cobrado !== null && cobrado >= precioVenta && precioVenta > 0;
@@ -1892,6 +1798,229 @@ function renderStockPorExpansion() {
   const totalCartas = entries.reduce((a, e) => a + e.total, 0);
   html += `<div style="margin-top:14px;padding:10px 14px;border:2px solid var(--gold);border-radius:8px;font-weight:bold;color:var(--navy)">💰 Total invertido en stock: $${invertidoTotal.toFixed(2)} <span style="font-weight:normal">(${totalCartas} cartas)</span></div>`;
   div.innerHTML = html;
+}
+
+
+/* ---------- CONCESIÓN (cartas de otros que vendés vos) ---------- */
+const OWNERS_CONCESION = ["Nico", "Manu", "Vitto"];   // para sumar un dueño nuevo, agregalo acá
+let editingConcesionId = null;
+
+function initConcesionSelects() {
+  const exp = document.getElementById("cn-expansion");
+  const src = document.getElementById("c-expansion");
+  if (exp && src && exp.options.length <= 1) {
+    [...src.options].forEach(o => { if (!o.disabled && o.value) exp.add(new Option(o.value, o.value)); });
+  }
+  ["cn-owner", "pc-owner"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.options.length <= 1) OWNERS_CONCESION.forEach(o => el.add(new Option(o, o)));
+  });
+  const f = document.getElementById("cn-filtro-owner");
+  if (f && f.options.length <= 1) OWNERS_CONCESION.forEach(o => f.add(new Option(o, o)));
+}
+
+function autoMiParteConcesion() {
+  const mio = document.getElementById("cn-mio");
+  if (mio.dataset.manual === "1") return;   // si ya lo tocaste a mano, no lo pisamos
+  const total = parseFloat(document.getElementById("cn-precio").value);
+  const dueno = parseFloat(document.getElementById("cn-owner-monto").value);
+  if (!isNaN(total) && !isNaN(dueno)) mio.value = (Math.round((total - dueno) * 100) / 100);
+}
+
+function resetConcesionForm() {
+  editingConcesionId = null;
+  ["cn-fecha","cn-carta","cn-precio","cn-owner-monto","cn-mio","cn-notas"].forEach(i => { const el = document.getElementById(i); el.value = ""; });
+  document.getElementById("cn-mio").dataset.manual = "";
+  document.getElementById("cn-expansion").selectedIndex = 0;
+  document.getElementById("cn-owner").selectedIndex = 0;
+  document.getElementById("cn-form-title").textContent = "Nueva venta en concesión";
+  document.getElementById("btn-concesion").textContent = "Guardar venta";
+  document.getElementById("btn-concesion-cancel").classList.add("hidden");
+}
+
+function editConcesion(id) {
+  const v = DATA.Concesion.find(x => x.ID === id); if (!v) return;
+  resetConcesionForm();
+  editingConcesionId = id;
+  document.getElementById("cn-fecha").value = toDateInputValue(v.Fecha);
+  document.getElementById("cn-carta").value = v.Carta || "";
+  document.getElementById("cn-expansion").value = v.Expansion || "";
+  document.getElementById("cn-owner").value = v.Owner || "";
+  document.getElementById("cn-precio").value = v.PrecioVenta !== "" && v.PrecioVenta !== undefined ? v.PrecioVenta : "";
+  document.getElementById("cn-owner-monto").value = v.MontoOwner !== "" && v.MontoOwner !== undefined ? v.MontoOwner : "";
+  document.getElementById("cn-mio").value = v.MontoMio !== "" && v.MontoMio !== undefined ? v.MontoMio : "";
+  document.getElementById("cn-mio").dataset.manual = "1";
+  document.getElementById("cn-notas").value = v.Notas || "";
+  document.getElementById("cn-form-title").textContent = "Editar venta en concesión";
+  document.getElementById("btn-concesion").textContent = "Guardar cambios";
+  document.getElementById("btn-concesion-cancel").classList.remove("hidden");
+  document.getElementById("cn-carta").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+async function saveConcesion() {
+  const isEdit = !!editingConcesionId;
+  const id = isEdit ? editingConcesionId : newId();
+  const data = {
+    ID: id,
+    Fecha: document.getElementById("cn-fecha").value,
+    Carta: document.getElementById("cn-carta").value.trim(),
+    Expansion: document.getElementById("cn-expansion").value,
+    Owner: document.getElementById("cn-owner").value,
+    PrecioVenta: parseFloat(document.getElementById("cn-precio").value) || 0,
+    MontoOwner: parseFloat(document.getElementById("cn-owner-monto").value) || 0,
+    MontoMio: parseFloat(document.getElementById("cn-mio").value) || 0,
+    Notas: document.getElementById("cn-notas").value
+  };
+  if (!data.Owner) { alert("Elegí el dueño de la carta."); return; }
+  if (!data.Carta) { alert("Poné el nombre de la carta."); return; }
+  const dif = Math.round((data.PrecioVenta - data.MontoOwner - data.MontoMio) * 100) / 100;
+  if (dif !== 0 && !confirm(`Los montos no suman el precio de venta (diferencia de $${dif.toFixed(2)}). ¿Guardar igual?`)) return;
+
+  if (isEdit) {
+    const idx = DATA.Concesion.findIndex(x => x.ID === id);
+    if (idx !== -1) DATA.Concesion[idx] = data;
+  } else {
+    DATA.Concesion.push(data);
+  }
+  renderConcesion();
+  resetConcesionForm();
+
+  setBusy("btn-concesion", true, "Guardar venta");
+  try {
+    const result = await postSheet("Concesion", isEdit ? "update" : "add", data, isEdit ? id : undefined);
+    if (result && result.error && result.error !== "respuesta_invalida") {
+      alert("No se pudo confirmar el guardado en Google Sheets (" + result.error + "). Revisá la planilla. Si es la primera vez que usás Concesión, tenés que actualizar el Code.gs.");
+    }
+    await safeRefresh("Concesion", "Concesion");
+  } catch (err) {
+    console.error(err);
+    alert("Error de conexión al guardar. La venta quedó visible en pantalla, pero revisá la planilla para confirmar.");
+  } finally {
+    renderConcesion();
+    setBusy("btn-concesion", false, "Guardar venta");
+  }
+}
+
+async function deleteConcesion(id) {
+  if (!confirm("¿Borrar esta venta en concesión?")) return;
+  DATA.Concesion = DATA.Concesion.filter(x => x.ID !== id);
+  renderConcesion();
+  await postSheet("Concesion", "delete", null, id);
+  await safeRefresh("Concesion", "Concesion");
+  renderConcesion();
+}
+
+function saldoConcesion(owner) {
+  const corresponde = DATA.Concesion.filter(v => v.Owner === owner).reduce((a, v) => a + (parseFloat(v.MontoOwner) || 0), 0);
+  const pagado = DATA.PagosConcesion.filter(p => p.Owner === owner).reduce((a, p) => a + (parseFloat(p.Monto) || 0), 0);
+  return { corresponde, pagado, saldo: corresponde - pagado };
+}
+
+function mostrarSaldoPagoConcesion() {
+  const o = document.getElementById("pc-owner").value;
+  const el = document.getElementById("pc-saldo-info");
+  if (!o) { el.textContent = ""; return; }
+  const { saldo } = saldoConcesion(o);
+  el.textContent = `Saldo actual con ${o}: le debés $${saldo.toFixed(2)}`;
+}
+
+async function addPagoConcesion() {
+  const owner = document.getElementById("pc-owner").value;
+  const monto = parseFloat(document.getElementById("pc-monto").value) || 0;
+  if (!owner) { alert("Elegí a quién le pagás."); return; }
+  if (monto <= 0) { alert("Poné el monto del pago."); return; }
+  const { saldo } = saldoConcesion(owner);
+  if (monto > saldo + 0.004 && !confirm(`El pago ($${monto.toFixed(2)}) es mayor que lo que le debés a ${owner} ($${saldo.toFixed(2)}). ¿Guardar igual? Quedaría con saldo a tu favor.`)) return;
+  const id = newId();
+  const data = { ID: id, Fecha: document.getElementById("pc-fecha").value, Owner: owner, Monto: monto, Notas: document.getElementById("pc-notas").value };
+  DATA.PagosConcesion.push(data);
+  renderConcesion();
+  ["pc-monto","pc-notas"].forEach(i => document.getElementById(i).value = "");
+  mostrarSaldoPagoConcesion();
+
+  setBusy("btn-pago-concesion", true, "Guardar pago");
+  try {
+    const result = await postSheet("PagosConcesion", "add", data);
+    if (result && result.error && result.error !== "respuesta_invalida") {
+      alert("No se pudo confirmar el guardado del pago (" + result.error + "). Revisá la planilla.");
+    }
+    await safeRefresh("PagosConcesion", "PagosConcesion");
+  } catch (err) {
+    console.error(err);
+    alert("Error de conexión al guardar el pago. Quedó visible en pantalla, pero revisá la planilla para confirmar.");
+  } finally {
+    renderConcesion();
+    mostrarSaldoPagoConcesion();
+    setBusy("btn-pago-concesion", false, "Guardar pago");
+  }
+}
+
+async function deletePagoConcesion(id) {
+  if (!confirm("¿Borrar este pago?")) return;
+  DATA.PagosConcesion = DATA.PagosConcesion.filter(x => x.ID !== id);
+  renderConcesion();
+  await postSheet("PagosConcesion", "delete", null, id);
+  await safeRefresh("PagosConcesion", "PagosConcesion");
+  renderConcesion();
+}
+
+function renderConcesion() {
+  initConcesionSelects();
+  const fOwner = document.getElementById("cn-filtro-owner")?.value || "";
+
+  // Resumen por dueño (siempre sobre todo, sin importar el filtro)
+  const owners = [...OWNERS_CONCESION];
+  [...DATA.Concesion, ...DATA.PagosConcesion].forEach(x => { if (x.Owner && !owners.includes(x.Owner)) owners.push(x.Owner); });
+  let html = "", totalDebo = 0, totalMio = 0;
+  owners.forEach(o => {
+    const ventas = DATA.Concesion.filter(v => v.Owner === o);
+    const vendido = ventas.reduce((a, v) => a + (parseFloat(v.PrecioVenta) || 0), 0);
+    const mio = ventas.reduce((a, v) => a + (parseFloat(v.MontoMio) || 0), 0);
+    const { corresponde, pagado, saldo } = saldoConcesion(o);
+    totalDebo += saldo; totalMio += mio;
+    const col = saldo > 0.004 ? "#c0392b" : "#27ae60";
+    html += `<div class="summary-box" style="border:2px solid ${col}">
+      <div class="label">${o} — LE DEBO</div>
+      <div class="value" style="color:${col}">$${saldo.toFixed(2)}</div>
+      <div class="label" style="margin-top:4px">${ventas.length} venta${ventas.length===1?"":"s"} · Vendido $${vendido.toFixed(2)}</div>
+      <div class="label">Le corresponde $${corresponde.toFixed(2)} · Pagado $${pagado.toFixed(2)}</div>
+    </div>`;
+  });
+  html += `<div class="summary-box"><div class="label">Total que debo</div><div class="value">$${totalDebo.toFixed(2)}</div></div>`;
+  html += `<div class="summary-box"><div class="label">Mi ganancia en concesión</div><div class="value">$${totalMio.toFixed(2)}</div></div>`;
+  const sum = document.getElementById("concesion-summary");
+  if (sum) sum.innerHTML = html;
+
+  // Tabla de ventas
+  const tbody = document.querySelector("#tabla-concesion tbody");
+  if (tbody) {
+    tbody.innerHTML = "";
+    let lista = fOwner ? DATA.Concesion.filter(v => v.Owner === fOwner) : DATA.Concesion;
+    lista = [...lista].sort((a, b) => String(b.Fecha || "").localeCompare(String(a.Fecha || "")));
+    lista.forEach(v => {
+      tbody.innerHTML += `<tr>
+        <td>${v.ID ? `<button class="del-btn" onclick="deleteConcesion('${v.ID}')">✕</button><button class="edit-btn" onclick="editConcesion('${v.ID}')">✎</button>` : ""}</td>
+        <td>${formatDateDisplay(v.Fecha)}</td><td>${v.Carta||""}</td><td>${v.Expansion||""}</td><td>${v.Owner||""}</td>
+        <td>$${(parseFloat(v.PrecioVenta)||0).toFixed(2)}</td><td>$${(parseFloat(v.MontoOwner)||0).toFixed(2)}</td><td>$${(parseFloat(v.MontoMio)||0).toFixed(2)}</td>
+        <td>${v.Notas||""}</td>
+      </tr>`;
+    });
+  }
+
+  // Tabla de pagos
+  const tb2 = document.querySelector("#tabla-pagos-concesion tbody");
+  if (tb2) {
+    tb2.innerHTML = "";
+    let pagos = fOwner ? DATA.PagosConcesion.filter(p => p.Owner === fOwner) : DATA.PagosConcesion;
+    pagos = [...pagos].sort((a, b) => String(b.Fecha || "").localeCompare(String(a.Fecha || "")));
+    pagos.forEach(p => {
+      tb2.innerHTML += `<tr>
+        <td>${p.ID ? `<button class="del-btn" onclick="deletePagoConcesion('${p.ID}')">✕</button>` : ""}</td>
+        <td>${formatDateDisplay(p.Fecha)}</td><td>${p.Owner||""}</td><td>$${(parseFloat(p.Monto)||0).toFixed(2)}</td><td>${p.Notas||""}</td>
+      </tr>`;
+    });
+  }
+  mostrarSaldoPagoConcesion();
 }
 
 loadAll();
